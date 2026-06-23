@@ -1,0 +1,4 @@
+Name: Render Active Markdown to HTML
+Description: Convert the active saved Markdown file to GitHub-flavoured standalone HTML and open the result.
+Binding: gitHubFlavouredMarkdownToHtml
+Interactive: false
