@@ -1,5 +1,8 @@
 # ghmd2html
 
+> [!TIP]
+> For interactive use see also https://github.com/alekrutkowski/GitHub-Flavoured-Markdown-Editor
+
 `ghmd2html` is a small one-function R package for converting GitHub-flavoured Markdown to standalone HTML. The exported function is `gitHubFlavouredMarkdownToHtml`.
 
 The converter core is implemented in self-contained C and is called through `.Call()`. It does not shell out to Pandoc or any other external program, so the function is fast, lightweight, and suitable for Linux, Windows with Rtools, and macOS builds.
