@@ -1,14 +1,8 @@
 # ghmd2html
 
-[![R-CMD-check](https://github.com/alekrutkowski/ghmd2html/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/alekrutkowski/ghmd2html/actions/workflows/R-CMD-check.yaml)
+`ghmd2html` is a small one-function R package for converting GitHub-flavoured Markdown to standalone HTML. The exported function is `gitHubFlavouredMarkdownToHtml`.
 
-`ghmd2html` is a small one-function R package for converting GitHub-flavoured Markdown to standalone HTML. The exported function is:
-
-```r
-gitHubFlavouredMarkdownToHtml()
-```
-
-The converter core is implemented in self-contained C and is called through `.Call()`. It does not shell out to Pandoc or any other external program, so the package remains lightweight and suitable for Linux, Windows with Rtools, and macOS builds.
+The converter core is implemented in self-contained C and is called through `.Call()`. It does not shell out to Pandoc or any other external program, so the function is fast, lightweight, and suitable for Linux, Windows with Rtools, and macOS builds.
 
 ## Features
 
@@ -29,26 +23,18 @@ The C renderer implements a pragmatic GitHub-flavoured Markdown subset aimed at 
 
 ## Installation
 
-From a source tarball:
-
-```r
-install.packages("ghmd2html_0.1.3.tar.gz", repos = NULL, type = "source")
-```
-
-From a local checkout:
-
-```sh
-R CMD INSTALL ghmd2html
-```
-
-From GitHub after publication:
+From source (required compilation i.e. Rtools on Windows):
 
 ```r
 # install.packages("remotes")
 remotes::install_github("alekrutkowski/ghmd2html")
 ```
 
-On Windows, install Rtools matching your R version first, then use the same command.
+On Windows, you can download `ghmd2html_0.1.3_windows_x86_64.zip` from https://github.com/alekrutkowski/ghmd2html/releases and install with (no Rtools required):
+
+```r
+install.packages("ghmd2html_0.1.3_windows_x86_64.zip", repos = NULL, type = "win.binary")
+```
 
 ## Usage
 
@@ -63,7 +49,7 @@ gitHubFlavouredMarkdownToHtml(
 )
 ```
 
-Convert a character vector without writing a file:
+Convert a multiline string or a character vector without writing a file:
 
 ```r
 html <- gitHubFlavouredMarkdownToHtml(
